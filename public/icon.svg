@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#grad)" stroke="#3b82f6" stroke-width="4" stroke-opacity="0.3"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Cap diamond -->
+  <polygon points="256,120 420,195 256,270 92,195" fill="url(#gold)" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.4))"/>
+  <!-- Cap Skull -->
+  <path d="M160,225 L160,285 C160,335 352,335 352,285 L352,225 Z" fill="#b45309"/>
+  <!-- Tassel -->
+  <path d="M400,205 L415,280 L425,280 L410,205 Z" fill="#fef08a"/>
+  <circle cx="420" cy="285" r="7" fill="#fef08a"/>
+  <!-- Open Book -->
+  <path d="M130,335 C185,320 240,335 256,345 C272,335 327,320 382,335 L382,410 C327,395 272,410 256,420 C240,410 185,395 130,410 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+  <line x1="256" y1="345" x2="256" y2="420" stroke="#64748b" stroke-width="4"/>
+  <!-- Decorative book lines -->
+  <line x1="160" y1="360" x2="230" y2="368" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="160" y1="378" x2="230" y2="386" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="282" y1="368" x2="352" y2="360" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="282" y1="386" x2="352" y2="378" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,487 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   DAY (WHITE) & NIGHT (BLACK) PANEL THEME SYSTEM
+   Unlayered screen rules sit outside @layer utilities so they always win.
+   ============================================================================ */
+@media screen {
+  /* ==========================================================================
+     NIGHT MODE: Deep Black Panels + Crisp White Typography
+     ========================================================================== */
+  html.theme-night,
+  html.theme-night body,
+  html.theme-night #app-main-content,
+  html.theme-night .bg-slate-950 {
+    background-color: #000000 !important;
+    color: #f8fafc !important;
+  }
+
+  html.theme-night .bg-slate-900,
+  html.theme-night .bg-slate-900\/95,
+  html.theme-night .bg-slate-900\/90,
+  html.theme-night .bg-slate-900\/80,
+  html.theme-night .bg-slate-900\/70,
+  html.theme-night .bg-slate-900\/60,
+  html.theme-night .bg-slate-900\/40,
+  html.theme-night .bg-slate-850,
+  html.theme-night .bg-slate-850\/95,
+  html.theme-night .bg-slate-850\/90,
+  html.theme-night .bg-slate-850\/80,
+  html.theme-night .bg-slate-850\/70,
+  html.theme-night .bg-slate-850\/60,
+  html.theme-night .bg-slate-950\/95,
+  html.theme-night .bg-slate-950\/90,
+  html.theme-night .bg-slate-950\/85,
+  html.theme-night .bg-slate-950\/70,
+  html.theme-night .bg-slate-950\/60,
+  html.theme-night .bg-slate-950\/40 {
+    background-color: #09090b !important;
+  }
+
+  html.theme-night .fixed.inset-0.bg-slate-950\/80,
+  html.theme-night .fixed.inset-0.bg-slate-950\/85,
+  html.theme-night .fixed.inset-0.bg-slate-950\/95 {
+    background-color: rgba(0, 0, 0, 0.84) !important;
+  }
+
+  html.theme-night .bg-slate-800,
+  html.theme-night .bg-slate-800\/90,
+  html.theme-night .bg-slate-800\/80,
+  html.theme-night .bg-slate-800\/70,
+  html.theme-night .bg-slate-800\/60,
+  html.theme-night .bg-slate-800\/50,
+  html.theme-night .bg-slate-800\/40,
+  html.theme-night .bg-slate-800\/30,
+  html.theme-night .bg-slate-750 {
+    background-color: #141418 !important;
+  }
+
+  html.theme-night .border-slate-800,
+  html.theme-night .border-slate-800\/80,
+  html.theme-night .border-slate-800\/60,
+  html.theme-night .border-slate-750,
+  html.theme-night .border-slate-750\/90,
+  html.theme-night .border-slate-700,
+  html.theme-night .border-slate-700\/80 {
+    border-color: #27272a !important;
+  }
+
+  html.theme-night [class*="from-emerald-950"][class*="to-slate-900"],
+  html.theme-night [class*="from-blue-950"][class*="to-slate-900"],
+  html.theme-night [class*="from-purple-950"][class*="to-slate-900"],
+  html.theme-night [class*="from-indigo-950"][class*="to-slate-900"] {
+    background-image: none !important;
+    background-color: #09090b !important;
+  }
+
+  html.theme-night select option {
+    background-color: #09090b;
+    color: #f8fafc;
+  }
+
+  /* ==========================================================================
+     DAY MODE: Clean White Panels + Crisp Black Typography
+     ========================================================================== */
+  html.theme-day,
+  html.theme-day body,
+  html.theme-day #app-main-content,
+  html.theme-day .bg-slate-950 {
+    background-color: #f1f5f9 !important;
+    color: #09090b !important;
+  }
+
+  html.theme-day .fixed.inset-0.bg-slate-950\/80,
+  html.theme-day .fixed.inset-0.bg-slate-950\/85,
+  html.theme-day .fixed.inset-0.bg-slate-950\/95 {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+  }
+
+  html.theme-day .bg-slate-900,
+  html.theme-day .bg-slate-900\/95,
+  html.theme-day .bg-slate-900\/90,
+  html.theme-day .bg-slate-900\/80,
+  html.theme-day .bg-slate-900\/70,
+  html.theme-day .bg-slate-900\/60,
+  html.theme-day .bg-slate-900\/40,
+  html.theme-day .bg-slate-850,
+  html.theme-day .bg-slate-850\/95,
+  html.theme-day .bg-slate-850\/90,
+  html.theme-day .bg-slate-850\/80,
+  html.theme-day .bg-slate-850\/70,
+  html.theme-day .bg-slate-850\/60,
+  html.theme-day .bg-slate-950\/95,
+  html.theme-day .bg-slate-950\/90,
+  html.theme-day .bg-slate-950\/85,
+  html.theme-day .bg-slate-950\/70,
+  html.theme-day .bg-slate-950\/60,
+  html.theme-day .bg-slate-950\/40,
+  html.theme-day .min-h-screen.bg-slate-900 {
+    background-color: #ffffff !important;
+  }
+
+  html.theme-day .bg-slate-800,
+  html.theme-day .bg-slate-800\/90,
+  html.theme-day .bg-slate-800\/80,
+  html.theme-day .bg-slate-800\/70,
+  html.theme-day .bg-slate-800\/60,
+  html.theme-day .bg-slate-800\/50,
+  html.theme-day .bg-slate-800\/40,
+  html.theme-day .bg-slate-800\/30,
+  html.theme-day .bg-slate-750,
+  html.theme-day .bg-slate-700,
+  html.theme-day .bg-slate-700\/50,
+  html.theme-day .bg-slate-650,
+  html.theme-day .bg-slate-600 {
+    background-color: #f1f5f9 !important;
+  }
+
+  html.theme-day .hover\:bg-slate-800\/40:hover,
+  html.theme-day .hover\:bg-slate-800\/70:hover,
+  html.theme-day .hover\:bg-slate-800:hover,
+  html.theme-day .hover\:bg-slate-750:hover,
+  html.theme-day .hover\:bg-slate-700:hover {
+    background-color: #e2e8f0 !important;
+  }
+
+  /* Dark gradient banners -> crisp white cards in Day Mode */
+  html.theme-day [class*="from-emerald-950"],
+  html.theme-day [class*="from-blue-950"],
+  html.theme-day [class*="from-purple-950"],
+  html.theme-day [class*="from-indigo-950"],
+  html.theme-day [class*="from-rose-950"],
+  html.theme-day [class*="from-amber-950"],
+  html.theme-day [class*="from-teal-950"],
+  html.theme-day [class*="from-cyan-950"],
+  html.theme-day [class*="from-blue-900/"] {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+
+  html.theme-day .bg-emerald-950,
+  html.theme-day .bg-emerald-950\/80,
+  html.theme-day .bg-emerald-950\/70,
+  html.theme-day .bg-emerald-950\/60,
+  html.theme-day .bg-emerald-950\/50,
+  html.theme-day .bg-emerald-950\/40,
+  html.theme-day .bg-emerald-950\/30 {
+    background-color: #ecfdf5 !important;
+  }
+
+  html.theme-day .bg-teal-950,
+  html.theme-day .bg-teal-950\/80,
+  html.theme-day .bg-teal-950\/70,
+  html.theme-day .bg-teal-950\/60 {
+    background-color: #f0fdfa !important;
+  }
+
+  html.theme-day .bg-rose-950,
+  html.theme-day .bg-rose-950\/80,
+  html.theme-day .bg-rose-950\/70,
+  html.theme-day .bg-rose-950\/60,
+  html.theme-day .bg-rose-950\/50,
+  html.theme-day .bg-rose-950\/40,
+  html.theme-day .bg-rose-950\/30,
+  html.theme-day .bg-rose-950\/20,
+  html.theme-day .bg-red-950\/50 {
+    background-color: #fff1f2 !important;
+  }
+
+  html.theme-day .bg-amber-950,
+  html.theme-day .bg-amber-950\/80,
+  html.theme-day .bg-amber-950\/70,
+  html.theme-day .bg-amber-950\/60,
+  html.theme-day .bg-amber-950\/40,
+  html.theme-day .bg-amber-950\/30,
+  html.theme-day .bg-amber-950\/20 {
+    background-color: #fffbeb !important;
+  }
+
+  html.theme-day .bg-indigo-950,
+  html.theme-day .bg-indigo-950\/60,
+  html.theme-day .bg-indigo-950\/40,
+  html.theme-day .bg-indigo-950\/30,
+  html.theme-day .bg-blue-950,
+  html.theme-day .bg-blue-950\/60,
+  html.theme-day .bg-blue-950\/50,
+  html.theme-day .bg-blue-950\/40,
+  html.theme-day .bg-sky-950,
+  html.theme-day .bg-sky-950\/40 {
+    background-color: #eff6ff !important;
+  }
+
+  html.theme-day .bg-purple-950\/40 {
+    background-color: #faf5ff !important;
+  }
+
+  html.theme-day .bg-cyan-950,
+  html.theme-day .bg-cyan-950\/60,
+  html.theme-day .bg-cyan-950\/50 {
+    background-color: #ecfeff !important;
+  }
+
+  /* Crisp light-mode borders */
+  html.theme-day .border-slate-800,
+  html.theme-day .border-slate-800\/80,
+  html.theme-day .border-slate-800\/60,
+  html.theme-day .border-slate-750,
+  html.theme-day .border-slate-750\/90,
+  html.theme-day .border-slate-700,
+  html.theme-day .border-slate-700\/80,
+  html.theme-day .border-slate-700\/60 {
+    border-color: #cbd5e1 !important;
+  }
+
+  html.theme-day .divide-slate-800\/60 > :not(:first-child),
+  html.theme-day .divide-slate-800 > :not(:first-child) {
+    border-color: #e2e8f0 !important;
+  }
+
+  /* Step 1: Convert all light / white text classes to crisp dark ink in Day Mode */
+  html.theme-day .text-white:not(.text-transparent),
+  html.theme-day .hover\:text-white:hover,
+  html.theme-day .text-slate-100,
+  html.theme-day .text-slate-200,
+  html.theme-day .hover\:text-slate-200:hover {
+    color: #09090b !important;
+  }
+
+  html.theme-day .text-slate-300 {
+    color: #1e293b !important;
+  }
+
+  html.theme-day .text-slate-400 {
+    color: #475569 !important;
+  }
+
+  html.theme-day .text-slate-500 {
+    color: #64748b !important;
+  }
+
+  /* Step 2: Darken pastel accent text shades for strong contrast on white panels */
+  html.theme-day .text-blue-100,
+  html.theme-day .text-blue-200,
+  html.theme-day .text-blue-300,
+  html.theme-day .text-blue-400 {
+    color: #1d4ed8 !important;
+  }
+
+  html.theme-day .text-indigo-200,
+  html.theme-day .text-indigo-300,
+  html.theme-day .text-indigo-400 {
+    color: #4338ca !important;
+  }
+
+  html.theme-day .text-emerald-200,
+  html.theme-day .text-emerald-300,
+  html.theme-day .text-emerald-400 {
+    color: #047857 !important;
+  }
+
+  html.theme-day .text-teal-100,
+  html.theme-day .text-teal-200,
+  html.theme-day .text-teal-300,
+  html.theme-day .text-teal-400,
+  html.theme-day .text-teal-300\/90,
+  html.theme-day .text-teal-400\/80 {
+    color: #0f766e !important;
+  }
+
+  html.theme-day .text-purple-300,
+  html.theme-day .text-purple-400 {
+    color: #7e22ce !important;
+  }
+
+  html.theme-day .text-amber-200,
+  html.theme-day .text-amber-200\/90,
+  html.theme-day .text-amber-300,
+  html.theme-day .text-amber-400,
+  html.theme-day .text-amber-400\/90 {
+    color: #b45309 !important;
+  }
+
+  html.theme-day .text-rose-200,
+  html.theme-day .text-rose-300,
+  html.theme-day .text-rose-400 {
+    color: #be123c !important;
+  }
+
+  html.theme-day .text-red-300,
+  html.theme-day .text-red-400 {
+    color: #b91c1c !important;
+  }
+
+  html.theme-day .text-sky-300,
+  html.theme-day .text-sky-400 {
+    color: #0369a1 !important;
+  }
+
+  html.theme-day .text-cyan-300,
+  html.theme-day .text-cyan-400 {
+    color: #0e7490 !important;
+  }
+
+  /* Step 3: Restore crisp white text ONLY on exact solid vibrant buttons, badges & gradient CTAs.
+     Uses exact space-separated token selector ([class~="..."]) so hover:/opacity classes never misfire! */
+  html.theme-day :where(
+    [class~="bg-blue-600"],
+    [class~="bg-blue-700"],
+    [class~="bg-blue-900"],
+    [class~="bg-emerald-600"],
+    [class~="bg-emerald-700"],
+    [class~="bg-emerald-900"],
+    [class~="bg-rose-600"],
+    [class~="bg-red-600"],
+    [class~="bg-purple-600"],
+    [class~="bg-indigo-600"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-amber-600"],
+    [class~="bg-amber-900"],
+    [class~="bg-sky-600"],
+    [class~="bg-cyan-600"],
+    [class~="bg-green-600"],
+    [class~="bg-gradient-to-r"][class~="text-white"],
+    [class~="bg-gradient-to-tr"][class~="text-white"],
+    [class~="from-blue-900"][class~="text-white"]
+  ),
+  html.theme-day :where(
+    [class~="bg-blue-600"],
+    [class~="bg-blue-700"],
+    [class~="bg-blue-900"],
+    [class~="bg-emerald-600"],
+    [class~="bg-emerald-700"],
+    [class~="bg-emerald-900"],
+    [class~="bg-rose-600"],
+    [class~="bg-red-600"],
+    [class~="bg-purple-600"],
+    [class~="bg-indigo-600"],
+    [class~="bg-teal-600"],
+    [class~="bg-teal-700"],
+    [class~="bg-amber-600"],
+    [class~="bg-amber-900"],
+    [class~="bg-sky-600"],
+    [class~="bg-cyan-600"],
+    [class~="bg-green-600"],
+    [class~="bg-gradient-to-r"][class~="text-white"],
+    [class~="bg-gradient-to-tr"][class~="text-white"],
+    [class~="from-blue-900"][class~="text-white"]
+  ) *:not(.text-transparent) {
+    color: #ffffff !important;
+  }
+
+  /* Crisp white inputs, selects, textareas & placeholders in Day Mode */
+  html.theme-day input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html.theme-day select,
+  html.theme-day textarea {
+    background-color: #ffffff !important;
+    color: #09090b !important;
+    border-color: #94a3b8 !important;
+  }
+
+  html.theme-day input::placeholder,
+  html.theme-day textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+
+  html.theme-day select option {
+    background-color: #ffffff !important;
+    color: #09090b !important;
+  }
+}
+
+@layer utilities {
+  @media print {
+    @page {
+      size: auto;
+      margin: 8mm 8mm 12mm 8mm;
+    }
+
+    /* Pure white paper background, crisp black text everywhere */
+    html,
+    body,
+    #root {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+      min-height: 0 !important;
+    }
+
+    /* Completely hide all app layout, navbars, main content views, banners, and footers */
+    .no-print,
+    nav,
+    header,
+    footer,
+    aside,
+    main,
+    #app-main-content {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .print-only {
+      display: block !important;
+    }
+
+    /* Force all modal wrappers to transparent/white background so no dark box prints */
+    .fixed,
+    .backdrop-blur-sm,
+    .bg-slate-950,
+    .bg-slate-900,
+    .bg-slate-850 {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      box-shadow: none !important;
+      border-color: #000000 !important;
+    }
+
+    /* The print sheet must have NO dark background, NO shadows, and pure black borders and text */
+    .print-sheet {
+      display: block !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-inside: avoid;
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .print-sheet * {
+      color: #000000 !important;
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Convert any colored or dark background inside print sheet into pure white */
+    .print-sheet [class*="bg-"] {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+
+    .signature-section {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+  }
+
+  @media screen {
+    .print-only {
+      display: none !important;
+    }
+  }
+}

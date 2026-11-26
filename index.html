@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScholarDesk Offline Desktop</title>
+    <meta name="description" content="Offline-first desktop school management system for student records, attendance, fees, examinations, timetable, and local backup." />
+    <meta property="og:title" content="ScholarDesk Offline Desktop" />
+    <meta property="og:description" content="Offline-first desktop school management system for student records, attendance, fees, examinations, timetable, and local backup." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ScholarDesk" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    <link rel="shortcut icon" href="/app.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('scholardesk_theme_mode') === 'day' ? 'day' : 'night';
+          document.documentElement.classList.add(mode === 'day' ? 'theme-day' : 'theme-night');
+        } catch (e) {
+          document.documentElement.classList.add('theme-night');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-900 text-slate-100 antialiased selection:bg-blue-600 selection:text-white" style="margin: 0;">
+    <div id="root">
+      <div id="offline-splash-loader" style="min-height: 100vh; background-color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 24px; text-align: center; box-sizing: border-box;">
+        <div style="width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #2563eb, #d97706); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(37,99,235,0.3); color: white;">
+          SPA
+        </div>
+        <h1 style="font-size: 20px; font-weight: 700; margin: 0 0 6px 0; color: #ffffff;">ScholarDesk Offline Desktop</h1>
+        <p style="font-size: 13px; color: #94a3b8; margin: 0 0 24px 0; max-width: 320px; line-height: 1.5;">Launching local database & offline modules...</p>
+        <div style="width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #3b82f6; border-radius: 50%; animation: scholardesk-spin 0.8s linear infinite;"></div>
+        <style>
+          @keyframes scholardesk-spin { to { transform: rotate(360deg); } }
+        </style>
+      </div>
+    </div>
+    <script>
+      // Immediate Service Worker Registration for 100% Offline Capability
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' })
+          .then(function(reg) {
+            console.log('[ScholarDesk] Offline Service Worker active, scope:', reg.scope);
+            // Check for updates
+            if (reg.update) reg.update();
+          })
+          .catch(function(err) {
+            console.warn('[ScholarDesk] SW registration fallback:', err);
+          });
+      }
+
+      // Safe Error Handler to prevent blank white screens
+      window.addEventListener('error', function(e) {
+        var loader = document.getElementById('offline-splash-loader');
+        if (loader && !window.__SCHOLARDESK_MOUNTED__) {
+          loader.innerHTML = `
+            <div style="width: 56px; height: 56px; border-radius: 16px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px;">⚠️</div>
+            <h2 style="font-size: 18px; margin: 0 0 8px 0; color: white;">Offline Startup Notice</h2>
+            <p style="font-size: 12px; color: #94a3b8; margin: 0 0 20px 0; max-width: 320px; line-height: 1.5;">The offline cache is initializing. Please click below to reload your offline workspace.</p>
+            <button onclick="window.location.reload()" style="background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;">Reload Application</button>
+          `;
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
